@@ -355,8 +355,8 @@ addHook("HUD",function(v,p)
 		
 		local rad = 30*FU
 		local tinyrad = 5*FU
-		local x = hudinfo[HUD_LIVES].x*FU + rad
-		local y = hudinfo[HUD_LIVES].y*FU - 30*FU
+		local x = 16*FU + rad
+		local y = 176*FU - 30*FU
 		local flags = hudinfo[HUD_LIVES].f|V_HUDTRANS
 		local speed = soap.accspeed
 		local speedcap = 200*FU

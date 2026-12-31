@@ -1423,7 +1423,7 @@ rawset(_G, "Soap_WindLines", function(me,rmomz,color,forceang,forceside)
 	local mocolor = color
 	if mocolor == nil and color == nil
 		mocolor = SKINCOLOR_SAPPHIRE
-		if (me.skin == TAKIS_SKIN)
+		if (me.skin == TAKIS_SKIN) and (p and p.valid)
 		and (p.powers[pw_shield] & SH_NOSTACK == SH_FLAMEAURA)
 			mocolor = armacolors[P_RandomRange(1, #armacolors)]
 		end
