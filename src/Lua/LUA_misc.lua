@@ -103,9 +103,16 @@ addHook("MobjThinker",function(bump)
 			bump.reloffsets = {x = bump.x - me.x, y = bump.y - me.y, z = bump.z - me.z}
 		end
 		local reloff = bump.reloffsets or BLANKOFFSET
+		local angoff = BLANKOFFSET
+		if bump.followwithangles and bump.followdisp ~= nil
+			local vec = SphereToCartesian(bump.angle, bump.rollangle)
+			angoff = {x = FixedMul(bump.followdisp, vec.x), t = FixedMul(bump.followdisp, vec.y), z = FixedMul(bump.followdisp, vec.z)}
+		end
 		
 		P_MoveOrigin(bump,
-			me.x + offset.x + reloff.x, me.y + offset.y + reloff.y, me.z + offset.z + reloff.z
+			me.x + offset.x + reloff.x + angoff.x,
+			me.y + offset.y + reloff.y + angoff.y,
+			me.z + offset.z + reloff.z + angoff.z
 		)
 		if (P_MobjFlip(me) == -1)
 			bump.z = me.z + me.height - bump.height
