@@ -105,8 +105,8 @@ addHook("MobjThinker",function(bump)
 		local reloff = bump.reloffsets or BLANKOFFSET
 		local angoff = BLANKOFFSET
 		if bump.followwithangles and bump.followdisp ~= nil
-			local vec = SphereToCartesian(bump.angle, bump.rollangle)
-			angoff = {x = FixedMul(bump.followdisp, vec.x), t = FixedMul(bump.followdisp, vec.y), z = FixedMul(bump.followdisp, vec.z)}
+			local vec = SphereToCartesian(me.angle, me.rollangle)
+			angoff = {x = FixedMul(bump.followdisp, vec.x), y = FixedMul(bump.followdisp, vec.y), z = FixedMul(bump.followdisp, vec.z)}
 		end
 		
 		P_MoveOrigin(bump,
